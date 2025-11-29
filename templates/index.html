@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Verification</title>
+<style>
+  /* -------- Full-page Gradient Background with Animation -------- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(270deg, #ADD8E6, #B0E0E6, #ADD8E6); /* Light blue gradient */
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+  /* -------- Outer Page Container with Border -------- */
+  .page-container {
+    width: 90%;
+    max-width: 650px;
+    background: #FAFAFA; /* Off-white background */
+    border: 3px solid #4682B4; /* Deep blue border */
+    border-radius: 25px;
+    outline: 2px solid #4682B4; /* Deep blue outline */
+    padding: 50px 60px;
+    box-shadow: 0 0 50px rgba(44, 62, 80, 0.15); /* Soft shadow */
+    text-align: center;
+    animation: glowPulse 4s infinite ease-in-out;
+  }
+
+  h1 {
+    color: #1E3A8A; /* Dark blue text */
+    font-size: 2.3rem;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(44, 62, 80, 0.25); /* Dark blue shadow */
+    border-bottom: 2px solid #4682B4; /* Deep blue border */
+    padding-bottom: 10px;
+  }
+
+  form, .result {
+    background: #F0F8FF; /* Light blue for form background */
+    border: 2px solid #4682B4; /* Deep blue border */
+    outline: 2px solid #4682B4; /* Deep blue outline */
+    border-radius: 18px;
+    padding: 40px 50px;
+    margin-top: 25px;
+    box-shadow: 0 0 25px rgba(44, 62, 80, 0.12); /* Soft shadow */
+    text-align: center;
+    transition: 0.3s ease;
+    animation: fadeIn 0.7s ease;
+  }
+
+  form:hover, .result:hover {
+    box-shadow: 0 0 30px rgba(44, 62, 80, 0.2);
+    outline-color: #1E3A8A; /* Dark blue hover effect */
+  }
+
+  input[type=file] {
+    margin: 20px 0;
+    padding: 12px;
+    border: 2px dashed #4682B4; /* Deep blue dashed border */
+    outline: 1px solid #ADD8E6; /* Light blue outline */
+    border-radius: 10px;
+    width: 100%;
+    background: #F0F8FF; /* Light blue input background */
+    color: #1E3A8A; /* Dark blue text */
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  input[type=file]:hover {
+    background: #E0FFFF; /* Light cyan on hover */
+    border-color: #1E3A8A; /* Dark blue on hover */
+    outline-color: #1E3A8A; /* Dark blue on hover */
+  }
+
+  input[type=file]::file-selector-button {
+    background: #ADD8E6; /* Light blue button */
+    border: 1px solid #4682B4; /* Deep blue border */
+    outline: 1px solid #4682B4; /* Deep blue outline */
+    color: white; /* White text */
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  input[type=file]::file-selector-button:hover {
+    background: #4682B4; /* Deep blue on hover */
+    outline-color: #4682B4; /* Deep blue outline */
+  }
+
+  button {
+    background: linear-gradient(90deg, #ADD8E6, #4682B4); /* Light blue to deep blue */
+    border: 2px solid #4682B4; /* Deep blue border */
+    outline: 2px solid #4682B4; /* Deep blue outline */
+    color: white;
+    padding: 12px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(44, 62, 80, 0.25); /* Soft shadow */
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(90deg, #4682B4, #1E3A8A); /* Deep blue to dark blue */
+    box-shadow: 0 0 20px rgba(44, 62, 80, 0.3); /* Darker shadow */
+    outline-color: #1E3A8A; /* Dark blue on hover */
+  }
+
+  .result h2 {
+    color: #1E3A8A; /* Dark blue for result heading */
+    margin-bottom: 15px;
+    text-shadow: 0 0 4px rgba(44, 62, 80, 0.2); /* Dark blue text shadow */
+  }
+
+  .result p {
+    font-size: 1.1rem;
+    color: #1E3A8A; /* Dark blue text */
+    margin: 8px 0;
+  }
+
+  .genuine {
+    color: #4682B4; /* Deep blue for genuine */
+    font-weight: bold;
+  }
+
+  .forged {
+    color: #1E3A8A; /* Dark blue for forged */
+    font-weight: bold;
+  }
+
+  img {
+    margin-top: 15px;
+    width: 270px;
+    border-radius: 10px;
+    border: 2px solid #4682B4; /* Deep blue border */
+    outline: 2px solid #4682B4; /* Deep blue outline */
+    box-shadow: 0 0 15px rgba(44, 62, 80, 0.25); /* Soft shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, outline-color 0.3s ease;
+  }
+
+  img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(44, 62, 80, 0.35); /* Darker shadow */
+    outline-color: #4682B4; /* Deep blue outline */
+  }
+
+  /* -------- Animations -------- */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); }
+    50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.3); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page-container {
+      padding: 30px;
+    }
+    h1 {
+      font-size: 1.9rem;
+    }
+    form, .result {
+      padding: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page-container">
+    <h1>Handwritten Signature Verification</h1>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*" required>
+      <br>
+      <button type="submit">Verify Signature</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+      <h2>Prediction Result</h2>
+      {% if "Genuine" in prediction %}
+        <p><strong>Signature:</strong> <span class="genuine">{{ prediction }}</span></p>
+      {% else %}
+        <p><strong>Signature:</strong> <span class="forged">{{ prediction }}</span></p>
+      {% endif %}
+      <p><strong>Confidence:</strong> {{ confidence }}%</p>
+      {% if image_path %}
+        <img src="{{ image_path }}" alt="Uploaded Image">
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
